@@ -1,0 +1,17 @@
+{
+  "name": "@dsh-local/view-659b965b-3848-4591-a162-46eadb8286da",
+  "version": "1.3.0",
+  "type": "module",
+  "description": "dsh-Model Intelligence Test · 定时模型测评、SVG 小时作品墙与独立视觉相似度评分",
+  "license": "UNLICENSED",
+  "repository": {"type": "git", "url": "https://github.com/XiaoDi37/dsh-Model-Intelligence-Test.git"},
+  "homepage": "https://github.com/XiaoDi37/dsh-Model-Intelligence-Test#readme",
+  "bugs": {"url": "https://github.com/XiaoDi37/dsh-Model-Intelligence-Test/issues"},
+  "engines": {"node": ">=22"},
+  "main": "./lib/index.js",
+  "exports": {".": "./lib/index.js", "./client": "./lib/client.js", "./package.json": "./package.json", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg"},
+  "files": ["lib", "locale", "icon.svg", "cordis.patch.yml", "README.md", "THIRD_PARTY_NOTICES.md", "licenses"],
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}, "client": {"platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-locale"]}},
+  "scripts": {"build": "node scripts/build.mjs", "test": "node scripts/test.mjs", "verify:dist": "node scripts/verify-dist.mjs"},
+  "devDependencies": {"esbuild": "0.28.2", "@resvg/resvg-wasm": "2.6.2", "@xmldom/xmldom": "0.9.12"}
+}

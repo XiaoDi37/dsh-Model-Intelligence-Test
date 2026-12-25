@@ -1,0 +1,13 @@
+node_modules/
+*.tgz
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.dsh/
+storages/
+credentials/
+backups/
+coverage/

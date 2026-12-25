@@ -1,0 +1,10 @@
+import { readdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const files = (await readdir(new URL('../tests/', import.meta.url))).filter(x=>x.endsWith('.test.mjs')).sort().map(x=>'tests/'+x);
+if(!files.length) throw Error('No tests found');
+const result = spawnSync(process.execPath, ['--test', ...files], {cwd:root,stdio:'inherit'});
+if(result.error) throw result.error;
+if(result.signal) throw Error('Tests interrupted: '+result.signal);
+process.exitCode = result.status ?? 1;

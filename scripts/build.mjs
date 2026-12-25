@@ -1,0 +1,14 @@
+import { build } from 'esbuild';
+import { copyFile, mkdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const require = createRequire(import.meta.url);
+await mkdir(path.join(root, 'lib'), { recursive: true });
+await build({absWorkingDir: root, entryPoints:['host.js'], outfile:'lib/index.js', bundle:true, platform:'node', format:'esm', target:'node22', legalComments:'eof'});
+await build({absWorkingDir: root, entryPoints:['svg-render-worker.js'], outfile:'lib/svg-render-worker.js', bundle:true, platform:'node', format:'esm', target:'node22', legalComments:'eof'});
+await build({absWorkingDir: root, entryPoints:['client.jsx'], outfile:'lib/client.js', bundle:true, platform:'browser', format:'iife', target:'es2022', legalComments:'eof'});
+await copyFile(require.resolve('@resvg/resvg-wasm/index_bg.wasm'), path.join(root,'lib/resvg.wasm'));
+await copyFile(path.join(root,'assets/visual-font.otf'), path.join(root,'lib/visual-font.otf'));
+console.log('Built host, client, isolated SVG worker, WASM and fixed visual font.');
